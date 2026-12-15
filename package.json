@@ -10,7 +10,8 @@
     "measure": "node tools/measure-4g.mjs",
     "test:pose": "node tools/test-pose.mjs",
     "fakecam": "node tools/make-fake-camera.mjs",
-    "test:scan": "node tools/test-scan.mjs"
+    "test:scan": "node tools/test-scan.mjs",
+    "test:ui": "node tools/test-ui.mjs"
   },
   "type": "module",
   "devDependencies": {

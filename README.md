@@ -18,7 +18,8 @@ Printable QR cards: https://adrianleon51.github.io/qr-3d-menu-demo/print.html
 
 | Path | What |
 |---|---|
-| `index.html`, `css/style.css`, `js/app.js` | The page |
+| `index.html`, `js/app.js` | The page |
+| `css/tokens.css`, `css/components.css`, `css/brand.css`, `css/app.css`, `css/scan.css` | Styling (see "Design system" below) |
 | `dishes.json` | The menu: id, name, description, `glb`, optional `usdz`, `alt`, `poster` |
 | `models/`, `posters/` | 3D models and preview images |
 | `vendor/` | Pinned `model-viewer` and its licence |
@@ -34,6 +35,16 @@ npm install        # dev tools only; nothing in node_modules is shipped
 npm run serve      # http://127.0.0.1:8080/
 npm test           # headless Chromium checks (needs: npx playwright install chromium)
 ```
+
+## Design system
+
+The look follows Material Design 3 (minimal and editorial: warm paper surfaces, an espresso accent, a serif for dish names, hairline dividers, small corner radii; light and dark follow the system setting).
+
+- `css/tokens.css` is **generated** (color roles for light and dark, type scale, shape, motion, state layers). Do not edit it by hand.
+- `css/components.css` is a trimmed copy of the base components (buttons, list, divider, type classes, focus and state layers).
+- `css/brand.css` holds this project's choices on top (serif typeface, button corner radius). `css/app.css` is the main page layout; `css/scan.css` the camera view.
+- Re-theme the colors with one command (it uses a local Claude Code skill, `ui-ux-design`, and installs one Apache-2.0 package into `~/.cache`): `node ~/.claude/skills/ui-ux-design/scripts/make-theme.mjs --seed "#7a6a5d" --variant neutral --out css/tokens.css`, then run `npm run test:ui`, which checks computed contrast for every text element, 48 px hit areas, keyboard focus rings, 200% text size and reduced motion on every page in light and dark.
+- Posters are transparent so they work on both themes: `npm run posters` after changing a model or the theme framing.
 
 ## Swap a model
 
