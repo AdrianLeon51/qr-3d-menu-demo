@@ -6,7 +6,8 @@
     "test": "node tools/test-page.mjs",
     "serve": "node tools/serve.mjs",
     "posters": "node tools/make-posters.mjs",
-    "qr": "node tools/make-qr.mjs"
+    "qr": "node tools/make-qr.mjs",
+    "measure": "node tools/measure-4g.mjs"
   },
   "type": "module",
   "devDependencies": {
