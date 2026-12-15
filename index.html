@@ -9,6 +9,10 @@
   <meta name="theme-color" content="#1f3d2b">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css?v=4">
+  <script>
+    // index.html#scan opens the experimental camera view with the same dish and table.
+    if (location.hash === '#scan') location.replace('scan.html' + location.search);
+  </script>
   <link rel="preload" href="dishes.json" as="fetch" crossorigin="anonymous">
   <script>
     // Start fetching the poster in parallel with the scripts (it is the first thing the diner sees).
@@ -48,9 +52,11 @@
 
   <footer>
     <p>Drag to rotate, pinch to zoom. No app, no tracking, no cookies.</p>
+    <p><a id="scan-link" href="scan.html">Camera view (experimental)</a></p>
     <p><a href="https://github.com/AdrianLeon51/qr-3d-menu-demo/blob/main/CREDITS.md" rel="noopener">Model credits</a></p>
   </footer>
 
   <script src="js/app.js?v=4" defer></script>
+  <script>document.getElementById('scan-link').search = location.search;</script>
 </body>
 </html>

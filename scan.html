@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camera view (experimental) | QR 3D Menu Demo</title>
+  <meta name="description" content="Experimental: point your camera at the QR code on your table and see the dish on top of it.">
+  <meta name="theme-color" content="#1f3d2b">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/scan.css?v=1">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+  <video id="cam" playsinline muted autoplay aria-hidden="true"></video>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a id="back" class="pill link" href="index.html" aria-label="Back to 3D view">&larr; 3D view</a>
+    <p id="label" class="pill" hidden></p>
+  </header>
+
+  <main id="start" class="start">
+    <h1>Camera view <span class="tag">experimental</span></h1>
+    <p>Point your camera at the QR code on your table. The dish appears on top of it.</p>
+    <p class="small">This works without AR support, but it is not true AR: the dish only stays in place while the QR code is in view. The camera image stays on your phone and is not recorded or uploaded.</p>
+    <button id="start-btn" type="button">Start camera</button>
+    <p id="start-msg" class="msg" role="alert" hidden></p>
+  </main>
+
+  <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+  <pre id="debug" hidden></pre>
+  <noscript><p class="msg">This page needs JavaScript. <a href="index.html">Back to the 3D view</a></p></noscript>
+
+  <script type="module" src="js/scan.js?v=1"></script>
+</body>
+</html>

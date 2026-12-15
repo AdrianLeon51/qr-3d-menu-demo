@@ -8,7 +8,9 @@
     "posters": "node tools/make-posters.mjs",
     "qr": "node tools/make-qr.mjs",
     "measure": "node tools/measure-4g.mjs",
-    "test:pose": "node tools/test-pose.mjs"
+    "test:pose": "node tools/test-pose.mjs",
+    "fakecam": "node tools/make-fake-camera.mjs",
+    "test:scan": "node tools/test-scan.mjs"
   },
   "type": "module",
   "devDependencies": {

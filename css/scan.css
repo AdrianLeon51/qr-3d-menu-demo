@@ -1,0 +1,40 @@
+:root { --brand: #1f3d2b; --accent: #b4410a; --focus: #ffd24a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10221a; color: #fff; font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+video, canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
+video { object-fit: cover; background: #10221a; }
+canvas { pointer-events: none; }
+
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: calc(env(safe-area-inset-top) + .6rem) .75rem .6rem;
+}
+.pill { margin: 0; padding: .45rem .9rem; font-size: .95rem; border-radius: 999px; background: rgba(16, 34, 26, .82); color: #fff; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.pill[hidden] { display: none; }
+a.link { text-decoration: none; }
+
+.start {
+  position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: .75rem;
+  padding: 5rem 1.25rem 2rem; max-width: 36rem; margin: 0 auto; text-align: left;
+}
+.start[hidden] { display: none; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+.tag { font-size: .75rem; vertical-align: middle; padding: .15rem .55rem; border-radius: 999px; background: var(--accent); color: #fff; }
+.small { font-size: .9rem; color: #e3ebe5; }
+button { min-height: 52px; padding: .8rem 1.5rem; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 700 1.05rem system-ui, sans-serif; cursor: pointer; }
+.msg { margin: 0; padding: .75rem 1rem; border-radius: 12px; background: #fdf0e6; color: #1b1b18; border-left: 4px solid var(--accent); }
+.msg[hidden] { display: none; }
+.msg a { color: var(--brand); font-weight: 600; }
+
+.status {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 3;
+  bottom: calc(env(safe-area-inset-bottom) + 1rem); max-width: calc(100vw - 2rem);
+  margin: 0; padding: .55rem 1.1rem; border-radius: 999px; background: rgba(16, 34, 26, .88); text-align: center; font-weight: 600;
+}
+.status[hidden] { display: none; }
+
+#debug { position: fixed; left: .5rem; right: .5rem; top: calc(env(safe-area-inset-top) + 4.2rem); z-index: 4; max-height: 40vh; overflow: auto; margin: 0; padding: .5rem; background: rgba(0, 0, 0, .8); color: #9f9; font: 11px/1.35 monospace; white-space: pre-wrap; word-break: break-all; border-radius: 8px; }
+#debug[hidden] { display: none; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
