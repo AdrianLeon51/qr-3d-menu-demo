@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QR 3D Menu Demo</title>
+  <meta name="description" content="See your dish in 3D and place it on your table in AR. No app needed.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1f3d2b">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#viewer-wrap">Skip to the 3D viewer</a>
+  <header class="top">
+    <p class="brand">QR 3D Menu Demo</p>
+    <p class="table" id="table-label" hidden></p>
+  </header>
+
+  <main>
+    <h1 id="dish-name">Loading dish…</h1>
+    <p id="dish-desc" class="desc"></p>
+
+    <section id="viewer-wrap" class="viewer-wrap" aria-label="3D view of the dish">
+      <!-- Static poster: shown first, and stays if WebGL or JavaScript is unavailable -->
+      <img id="poster" class="poster" alt="" width="800" height="800" decoding="async">
+      <p id="status" class="status" role="status" aria-live="polite">Loading 3D model…</p>
+    </section>
+
+    <p id="hint" class="hint" hidden></p>
+    <p id="fallback" class="fallback" role="note" hidden></p>
+    <noscript><p class="fallback">This page needs JavaScript to show the 3D model. The picture above is a preview.</p></noscript>
+
+    <nav class="dishes" aria-label="Other dishes" id="dish-nav" hidden></nav>
+  </main>
+
+  <footer>
+    <p>Drag to rotate, pinch to zoom. No app, no tracking, no cookies.</p>
+    <p><a href="https://github.com/AdrianLeon51/qr-3d-menu-demo/blob/main/CREDITS.md" rel="noopener">Model credits</a></p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

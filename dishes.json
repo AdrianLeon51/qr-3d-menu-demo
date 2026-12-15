@@ -1,0 +1,32 @@
+{
+  "default": "avocado",
+  "dishes": [
+    {
+      "id": "avocado",
+      "name": "Fresh Avocado",
+      "description": "A ripe avocado half with its pit, served with lime and sea salt.",
+      "glb": "models/avocado.glb",
+      "usdz": null,
+      "poster": "posters/avocado.webp",
+      "alt": "3D model of a halved avocado showing the green flesh and the brown pit"
+    },
+    {
+      "id": "pizza",
+      "name": "Pepperoni Pizza",
+      "description": "Stone-baked pizza topped with spicy pepperoni slices and a golden crust.",
+      "glb": "models/pizza.glb",
+      "usdz": null,
+      "poster": "posters/pizza.webp",
+      "alt": "3D model of a whole round pizza topped with slices of pepperoni"
+    },
+    {
+      "id": "burger",
+      "name": "House Cheeseburger",
+      "description": "Grilled beef patty with melted cheese in a toasted sesame bun.",
+      "glb": "models/burger.glb",
+      "usdz": null,
+      "poster": "posters/burger.webp",
+      "alt": "3D model of a cheeseburger with a sesame bun, beef patty and a slice of cheese"
+    }
+  ]
+}
