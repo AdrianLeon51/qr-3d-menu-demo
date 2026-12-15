@@ -107,14 +107,67 @@
     });
     mv.addEventListener('ar-status', function (e) {
       if (e.detail.status === 'failed') {
-        show($('hint'), 'AR could not start on this device. You can still rotate and zoom the 3D model.');
+        show($('hint'), 'AR could not start (WebXR session failed). You can still rotate and zoom the 3D model.');
       }
     });
+    // model-viewer logs this warning when Scene Viewer (Android) cannot be opened.
+    var warn = console.warn;
+    console.warn = function () {
+      if (/present in AR with Scene Viewer/.test(String(arguments[0]))) {
+        show($('hint'), 'AR could not open on this phone (Scene Viewer failed). Check that Google Play Services for AR and the Google app are installed and up to date.');
+      }
+      return warn.apply(console, arguments);
+    };
     $('viewer-wrap').insertBefore(mv, status);
-    if (params.has('debug')) debugPanel(mv);
+    if (params.has('debug')) debugViewer(mv);
   }
 
-  // ?debug shows what the browser reports about AR, plus the viewer's AR events and warnings.
+  var APP_VERSION = 'app-4';
+
+  // ?debug shows what the browser reports about AR, plus the viewer's AR events, warnings and errors.
+  // It is created at page start so it also works when the viewer itself fails to load.
+  var debugLog = function () {};
+  function startDebug() {
+    var box = document.createElement('pre');
+    box.id = 'debug';
+    box.style.cssText = 'margin:1rem;padding:.75rem;background:#111;color:#9f9;font:12px/1.4 monospace;white-space:pre-wrap;word-break:break-all;border-radius:8px';
+    document.querySelector('main').appendChild(box);
+    debugLog = function (t) { box.textContent += t + '\n'; };
+    debugLog('version: ' + APP_VERSION);
+    debugLog('UA: ' + navigator.userAgent);
+    debugLog('secure context: ' + window.isSecureContext + '; navigator.xr: ' + (navigator.xr ? 'yes' : 'no'));
+    if (navigator.xr && navigator.xr.isSessionSupported) {
+      navigator.xr.isSessionSupported('immersive-ar').then(function (ok) { debugLog('immersive-ar supported: ' + ok); }, function (e) { debugLog('immersive-ar check failed: ' + e); });
+    }
+    ['warn', 'error'].forEach(function (k) {
+      var orig = console[k];
+      console[k] = function () { debugLog('console.' + k + ': ' + Array.prototype.join.call(arguments, ' ')); orig.apply(console, arguments); };
+    });
+    window.addEventListener('error', function (e) { debugLog('window error: ' + e.message + ' @' + (e.filename || '') + ':' + (e.lineno || '')); });
+    window.addEventListener('unhandledrejection', function (e) { debugLog('unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+    window.addEventListener('hashchange', function () { debugLog('hashchange: ' + location.hash); });
+    window.addEventListener('pagehide', function () { debugLog('pagehide (page left)'); });
+    document.addEventListener('visibilitychange', function () { debugLog('visibility: ' + document.visibilityState); });
+  }
+
+  function debugViewer(mv) {
+    debugLog('ar-modes: ' + mv.getAttribute('ar-modes'));
+    mv.addEventListener('load', function () { debugLog('model loaded; canActivateAR=' + mv.canActivateAR); });
+    mv.addEventListener('ar-status', function (e) { debugLog('ar-status: ' + e.detail.status); });
+    mv.addEventListener('ar-tracking', function (e) { debugLog('ar-tracking: ' + e.detail.status); });
+    var btn = mv.querySelector('button');
+    btn.addEventListener('click', function () {
+      debugLog('AR button tapped; canActivateAR=' + mv.canActivateAR);
+      setTimeout(function () {
+        // The viewer keeps its Scene Viewer / Quick Look anchor behind a private symbol.
+        var key = Object.getOwnPropertySymbols(mv).filter(function (s) { return s.description === 'arAnchor'; })[0];
+        var a = key && mv[key];
+        var href = a && a.getAttribute('href');
+        debugLog(href ? 'anchor href: ' + decodeURIComponent(href) : 'no AR anchor href was set (WebXR mode or nothing launched)');
+      }, 150);
+    });
+  }
+
   function debugPanel(mv) {
     var box = document.createElement('pre');
     box.id = 'debug';
@@ -140,6 +193,7 @@
   }
 
   function init(data) {
+    if (params.has('debug')) startDebug();
     var dishes = data.dishes;
     var id = params.get('dish');
     var dish = dishes.find(function (d) { return d.id === id; }) ||
