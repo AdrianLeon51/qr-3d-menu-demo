@@ -76,7 +76,10 @@
     mv.setAttribute('environment-image', 'neutral');
     mv.setAttribute('interaction-prompt', 'auto');
     mv.setAttribute('ar', '');
-    mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+    // Debug aid: ?ar=webxr or ?ar=scene-viewer forces one AR mode (whitelisted values only).
+    var forced = params.get('ar');
+    var modes = { 'webxr': 'webxr', 'scene-viewer': 'scene-viewer', 'quick-look': 'quick-look' };
+    mv.setAttribute('ar-modes', modes[forced] || 'webxr scene-viewer quick-look');
     mv.setAttribute('ar-scale', 'fixed');
     mv.setAttribute('ar-placement', 'floor');
     mv.setAttribute('reveal', 'auto');
@@ -108,6 +111,32 @@
       }
     });
     $('viewer-wrap').insertBefore(mv, status);
+    if (params.has('debug')) debugPanel(mv);
+  }
+
+  // ?debug shows what the browser reports about AR, plus the viewer's AR events and warnings.
+  function debugPanel(mv) {
+    var box = document.createElement('pre');
+    box.id = 'debug';
+    box.style.cssText = 'margin:1rem 0 0;padding:.75rem;background:#111;color:#9f9;font:12px/1.4 monospace;white-space:pre-wrap;word-break:break-all;border-radius:8px';
+    $('hint').insertAdjacentElement('afterend', box);
+    var log = function (t) { box.textContent += t + '\n'; };
+    log('UA: ' + navigator.userAgent);
+    log('ar-modes: ' + mv.getAttribute('ar-modes'));
+    log('secure context: ' + window.isSecureContext);
+    log('navigator.xr: ' + (navigator.xr ? 'yes' : 'no'));
+    if (navigator.xr && navigator.xr.isSessionSupported) {
+      navigator.xr.isSessionSupported('immersive-ar').then(function (ok) { log('immersive-ar supported: ' + ok); }, function (e) { log('immersive-ar check failed: ' + e); });
+    }
+    mv.addEventListener('load', function () { log('model loaded; canActivateAR=' + mv.canActivateAR); });
+    mv.addEventListener('ar-status', function (e) { log('ar-status: ' + e.detail.status); });
+    mv.addEventListener('ar-tracking', function (e) { log('ar-tracking: ' + e.detail.status); });
+    ['warn', 'error'].forEach(function (k) {
+      var orig = console[k];
+      console[k] = function () { log(k + ': ' + Array.prototype.join.call(arguments, ' ')); orig.apply(console, arguments); };
+    });
+    window.addEventListener('hashchange', function () { log('hashchange: ' + location.hash); });
+    mv.querySelector('button').addEventListener('click', function () { log('AR button tapped; arModes=' + mv.getAttribute('ar-modes')); });
   }
 
   function init(data) {

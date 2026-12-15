@@ -78,6 +78,10 @@ This writes `qr/<dish>-table-<n>.svg|png` and `print.html`, then decodes every f
    - iPhone/iPad: Safari. It opens AR Quick Look.
 4. Also try: airplane-mode fallback message, rotate the phone, and "Reduce Motion" in system settings (auto-rotate should stop).
 
+### Debug AR on a phone
+
+Add `&debug=1` to any URL to show a log panel under the viewer (browser AR support, `ar-status` events, viewer warnings). Add `&ar=webxr`, `&ar=scene-viewer` or `&ar=quick-look` to force a single AR mode and see which one works on that device.
+
 ## Known limits
 
 - **AR needs a supported phone.** Android needs ARCore (most phones since about 2018 with Google Play Services for AR). iOS needs AR Quick Look (iOS 12+ on Safari; other iOS browsers vary). In-app browsers (Instagram, Facebook, some QR scanner apps) often block AR. Desktop browsers show the 3D view and a hint instead of the AR button.
