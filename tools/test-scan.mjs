@@ -34,9 +34,12 @@ const maxErr = (a, b) => Math.max(...a.map((p, i) => Math.hypot(p[0] - b[i][0], 
 {
   const { browser, page, errors } = await session(null, '?dish=pizza&table=2');
   await page.waitForSelector('#start-btn');
+  await page.waitForSelector('#label:not([hidden])'); // set once dishes.json has loaded
   check('start screen: explains the limits and has a Start button', (await page.textContent('#start')).includes('not true AR') && (await page.locator('#start-btn').isVisible()));
-  check('back link keeps dish and table', (await page.getAttribute('#back', 'href')) === 'index.html?dish=pizza&table=2');
-  check('label shows dish and table', (await page.textContent('#label')).includes('Pepperoni Pizza') && (await page.textContent('#label')).includes('Table 2'));
+  const backHref = await page.getAttribute('#back', 'href');
+  check('back link keeps dish and table', backHref === 'index.html?dish=pizza&table=2', backHref);
+  const lbl = await page.textContent('#label');
+  check('label shows dish and table', lbl.includes('Pepperoni Pizza') && lbl.includes('Table 2'), JSON.stringify(lbl));
   check('camera does not start before the tap', (await page.evaluate(() => !document.getElementById('cam').srcObject)));
   check('no console errors on the start screen', errors.length === 0, errors.join(' | '));
   await browser.close();

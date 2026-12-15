@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { poseFromCorners, threeMatrix } from './pose.js';
 
-const APP_VERSION = 'scan-1';
+const APP_VERSION = 'scan-2';
 const FOCAL_FACTOR = 0.9;   // guessed focal length = 0.9 x the longer video side (about a 58 degree field of view)
 const LOST_MS = 700;        // hide the dish this long after the QR was last seen
 const MODEL_WIDTH = 1.3;    // dish width in QR-code sides
@@ -48,10 +48,12 @@ let dishes = [], current = null, table = parseTable(params.get('table'));
 
 function setLabel() {
   const l = $('label');
-  l.textContent = (current ? current.name : '') + (table ? ' · Table ' + table : '');
-  l.hidden = !l.textContent;
+  // Show nothing until the dish is known (dishes.json still loading), so there is no half-filled label.
+  l.textContent = current ? current.name + (table ? ' \u00b7 Table ' + table : '') : '';
+  l.hidden = !current;
   const q = new URLSearchParams();
   if (current) q.set('dish', current.id);
+  else if (params.get('dish')) q.set('dish', params.get('dish'));
   if (table) q.set('table', String(table));
   if (params.has('debug')) q.set('debug', '1');
   $('back').href = 'index.html' + (q.toString() ? '?' + q : '');
