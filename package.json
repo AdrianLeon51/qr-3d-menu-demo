@@ -1,17 +1,13 @@
 {
-  "name": "mvp-food",
+  "name": "qr-3d-menu-demo",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Scan a table QR code, see the dish in 3D, place it on the table in AR",
   "scripts": {
     "test": "node tools/test-page.mjs",
     "serve": "node tools/serve.mjs",
     "posters": "node tools/make-posters.mjs",
     "qr": "node tools/make-qr.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
   "devDependencies": {
     "@gltf-transform/cli": "^4.5.1",
@@ -23,5 +19,6 @@
     "pngjs": "^7.0.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6"
-  }
+  },
+  "private": "true"
 }
