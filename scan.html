@@ -23,7 +23,7 @@
     <h1>Camera view <span class="tag">experimental</span></h1>
     <p>Point your camera at the QR code on your table. The dish appears on top of it.</p>
     <p class="small">This works without AR support, but it is not true AR: the dish only stays in place while the QR code is in view. The camera image stays on your phone and is not recorded or uploaded.</p>
-    <button id="start-btn" type="button">Start camera</button>
+    <button id="start-btn" type="button" disabled>Start camera</button>
     <p id="start-msg" class="msg" role="alert" hidden></p>
   </main>
 
@@ -31,6 +31,6 @@
   <pre id="debug" hidden></pre>
   <noscript><p class="msg">This page needs JavaScript. <a href="index.html">Back to the 3D view</a></p></noscript>
 
-  <script type="module" src="js/scan.js?v=3"></script>
+  <script type="module" src="js/scan.js?v=4"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { poseFromCorners, threeMatrix } from './pose.js';
 
-const APP_VERSION = 'scan-3';
+const APP_VERSION = 'scan-4';
 const FOCAL_FACTOR = 0.9;   // guessed focal length = 0.9 x the longer video side (about a 58 degree field of view)
 const LOST_MS = 700;        // hide the dish this long after the QR was last seen
 const MODEL_WIDTH = 1.3;    // dish width in QR-code sides
@@ -307,6 +307,7 @@ async function init() {
   initThree();
   loadDish(d).catch(e => { startMessage('The 3D model could not be loaded.'); dbg('load error', e.message); });
   $('start-btn').addEventListener('click', begin);
+  $('start-btn').disabled = false; // enabled only once the page is ready, so an early tap is never lost
   // Read-only snapshot used by tools/test-scan.mjs.
   window.__scanState = () => {
     const proj = p => { const v = new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(anchor.matrixWorld).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
