@@ -1,0 +1,48 @@
+/* Main page layout (index.html). Mobile first: one column; from 840px the menu and the dish sit side by side
+   (list-detail with a fixed 360px pane, per Material's expanded breakpoint). */
+body { min-block-size: 100vh; min-block-size: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.site { flex: 1; inline-size: 100%; max-inline-size: 680px; display: flex; flex-direction: column; }
+
+.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--md-sys-space-200); padding-block: var(--md-sys-space-300) var(--md-sys-space-200); }
+.wordmark { color: var(--md-sys-color-on-surface); letter-spacing: 0.04em; }
+.table-label { color: var(--md-sys-color-on-surface-variant); }
+
+.page { flex: 1; display: grid; gap: var(--md-sys-space-400) var(--md-sys-layout-spacer); grid-template-areas: "intro" "stage" "menu"; padding-block: var(--md-sys-space-300) var(--md-sys-space-500); align-content: start; }
+.intro { grid-area: intro; }
+.stage { grid-area: stage; }
+.menu { grid-area: menu; }
+#debug { grid-column: 1 / -1; }
+
+.intro h1 { margin: 0; color: var(--md-sys-color-on-surface); }
+.intro p { margin: var(--md-sys-space-150) 0 0; max-inline-size: 42ch; color: var(--md-sys-color-on-surface-variant); }
+
+.viewer-wrap { position: relative; aspect-ratio: 1 / 1; inline-size: 100%; max-block-size: 70vh; background: var(--md-sys-color-surface-container-low); border-radius: var(--app-surface-shape); overflow: hidden; }
+.poster, model-viewer { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.poster { object-fit: contain; }
+model-viewer { --poster-color: transparent; --progress-bar-color: var(--md-sys-color-primary); --progress-bar-height: 2px; background: transparent; }
+.status { position: absolute; inset-inline: 0; inset-block-end: var(--md-sys-space-200); margin: 0; text-align: center; color: var(--md-sys-color-on-surface-variant); }
+.ar-button { position: absolute; inset-inline-start: 50%; inset-block-end: var(--md-sys-space-200); transform: translateX(-50%); box-shadow: var(--md-sys-elevation-level1); }
+.ar-button:focus-visible { outline-color: var(--md-sys-color-surface); box-shadow: 0 0 0 6px var(--md-sys-color-secondary); }
+/* Keyboard focus on the 3D viewer: model-viewer draws its own focus ring on an inner element (checked in tools/test-ui.mjs). */
+
+.note { margin: var(--md-sys-space-200) 0 0; padding: var(--md-sys-space-150) var(--md-sys-space-200); border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
+
+.menu__heading { margin: 0 0 var(--md-sys-space-100); color: var(--md-sys-color-on-surface-variant); letter-spacing: 0.08em; text-transform: uppercase; }
+.menu .md-list { padding: 0; border-block-start: 1px solid var(--md-sys-color-outline-variant); }
+.menu li + li { border-block-start: 1px solid var(--md-sys-color-outline-variant); }
+.menu .md-list-item { min-block-size: 64px; padding-inline: var(--md-sys-space-100); border-radius: 0; }
+.menu .md-list-item__headline { font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size)/var(--md-sys-typescale-title-large-line-height) var(--md-sys-typescale-title-large-font); }
+.menu .md-list-item[aria-current="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.menu .md-list-item__trailing { color: inherit; }
+
+.site-footer { padding-block: var(--md-sys-space-200) var(--md-sys-space-300); border-block-start: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); }
+.site-footer p { margin: 0 0 var(--md-sys-space-100); }
+.site-footer .md-row { margin-inline-start: calc(var(--md-sys-space-150) * -1); }
+
+@media (min-width: 600px) { .intro h1 { font: var(--md-sys-typescale-display-small-weight) var(--md-sys-typescale-display-small-size)/var(--md-sys-typescale-display-small-line-height) var(--md-sys-typescale-display-small-font); } }
+@media (min-width: 840px) {
+  .site { max-inline-size: 1240px; }
+  .page { grid-template-columns: var(--md-sys-layout-fixed-pane) minmax(0, 1fr); grid-template-areas: "intro stage" "menu stage"; grid-template-rows: auto 1fr; align-items: start; }
+  .stage { position: sticky; inset-block-start: var(--md-sys-space-300); }
+  .viewer-wrap { max-block-size: calc(100vh - 160px); margin-inline: auto; }
+}

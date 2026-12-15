@@ -1,0 +1,103 @@
+/* TRIMMED COPY of the ui-ux-design skill's components.css: only what this project uses (buttons, list, divider, type classes, skip link,
+   state layers, focus ring). Re-copy from ~/.claude/skills/ui-ux-design/assets/ if you need more components.
+   Original header: Material 3 base components in plain CSS. Requires tokens.css (made by scripts/make-theme.mjs).
+   Copy both files into a project. Classes are BEM-style (.md-button--filled). Every interactive component:
+   - has a 48px target (visible size may be smaller; a ::after extends the hit area),
+   - shows hover / focus / pressed state layers using the content color,
+   - shows a visible focus ring for keyboard users (:focus-visible),
+   - has a disabled state (content 38%, container 12% of on-surface).
+   Icons: use 24px inline SVG or Material Symbols (Apache-2.0) set to currentColor. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size)/var(--md-sys-typescale-body-large-line-height) var(--md-sys-typescale-body-large-font);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+h1, h2, h3, h4, p { margin: 0; }
+a { color: var(--md-sys-color-primary); }
+img, svg { max-inline-size: 100%; }
+
+/* ---------- Type scale classes ---------- */
+.md-typescale-display-small { font: var(--md-sys-typescale-display-small-weight) var(--md-sys-typescale-display-small-size)/var(--md-sys-typescale-display-small-line-height) var(--md-sys-typescale-display-small-font); letter-spacing: var(--md-sys-typescale-display-small-tracking); }
+.md-typescale-headline-large { font: var(--md-sys-typescale-headline-large-weight) var(--md-sys-typescale-headline-large-size)/var(--md-sys-typescale-headline-large-line-height) var(--md-sys-typescale-headline-large-font); letter-spacing: var(--md-sys-typescale-headline-large-tracking); }
+.md-typescale-headline-medium { font: var(--md-sys-typescale-headline-medium-weight) var(--md-sys-typescale-headline-medium-size)/var(--md-sys-typescale-headline-medium-line-height) var(--md-sys-typescale-headline-medium-font); letter-spacing: var(--md-sys-typescale-headline-medium-tracking); }
+.md-typescale-title-large { font: var(--md-sys-typescale-title-large-weight) var(--md-sys-typescale-title-large-size)/var(--md-sys-typescale-title-large-line-height) var(--md-sys-typescale-title-large-font); letter-spacing: var(--md-sys-typescale-title-large-tracking); }
+.md-typescale-title-medium { font: var(--md-sys-typescale-title-medium-weight) var(--md-sys-typescale-title-medium-size)/var(--md-sys-typescale-title-medium-line-height) var(--md-sys-typescale-title-medium-font); letter-spacing: var(--md-sys-typescale-title-medium-tracking); }
+.md-typescale-body-large { font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size)/var(--md-sys-typescale-body-large-line-height) var(--md-sys-typescale-body-large-font); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.md-typescale-body-medium { font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size)/var(--md-sys-typescale-body-medium-line-height) var(--md-sys-typescale-body-medium-font); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+.md-typescale-body-small { font: var(--md-sys-typescale-body-small-weight) var(--md-sys-typescale-body-small-size)/var(--md-sys-typescale-body-small-line-height) var(--md-sys-typescale-body-small-font); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+.md-typescale-label-large { font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size)/var(--md-sys-typescale-label-large-line-height) var(--md-sys-typescale-label-large-font); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+.md-typescale-label-medium { font: var(--md-sys-typescale-label-medium-weight) var(--md-sys-typescale-label-medium-size)/var(--md-sys-typescale-label-medium-line-height) var(--md-sys-typescale-label-medium-font); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
+.md-typescale-label-small { font: var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size)/var(--md-sys-typescale-label-small-line-height) var(--md-sys-typescale-label-small-font); letter-spacing: var(--md-sys-typescale-label-small-tracking); }
+
+/* ---------- Layout ---------- */
+.md-page { max-inline-size: 1240px; margin-inline: auto; padding-inline: var(--md-sys-layout-margin); }
+.md-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--md-sys-space-100); }
+/* One pane on compact/medium; fixed + flexible panes from 840px (expanded and up). */
+@media (min-width: 840px) { .md-panes--fixed-flexible { grid-template-columns: var(--md-sys-layout-fixed-pane) minmax(0, 1fr); } .md-panes--split { grid-template-columns: 1fr 1fr; } }
+.md-visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.md-skip-link { position: absolute; inset-inline-start: 8px; inset-block-start: -64px; z-index: 100; padding: 12px 16px; border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); }
+.md-skip-link:focus { inset-block-start: 8px; }
+
+/* ---------- Interactive base: state layer, hit area, focus ring ----------
+   Applies to buttons, icon buttons, FABs, chips and interactive list items; add class md-state to anything else. */
+:where(.md-state, .md-button, a.md-list-item, button.md-list-item) { position: relative; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+:where(.md-state, .md-button, a.md-list-item, button.md-list-item)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--md-sys-motion-duration-short2) linear; }
+:where(.md-state, .md-button, a.md-list-item, button.md-list-item)::after { content: ""; position: absolute; inset-inline: 0; inset-block: -4px; } /* grows a 40px control to a 48px hit area (use 0 for controls already 48px tall) */
+@media (hover: hover) { :where(.md-state, .md-button, a.md-list-item, button.md-list-item):hover::before { opacity: var(--md-sys-state-hover-opacity); } }
+:where(.md-state, .md-button, a.md-list-item, button.md-list-item):focus-visible::before { opacity: var(--md-sys-state-focus-opacity); }
+:where(.md-state, .md-button, a.md-list-item, button.md-list-item):active::before { opacity: var(--md-sys-state-pressed-opacity); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: var(--md-sys-focus-ring-width) solid var(--md-sys-color-secondary); outline-offset: var(--md-sys-focus-ring-offset); }
+:where(a, button, [role="button"], [role="tab"], [role="menuitem"]):where(:disabled, [aria-disabled="true"]) { pointer-events: none; cursor: default; }
+
+/* ---------- Buttons ---------- */
+.md-button {
+  --_container: transparent; --_label: var(--md-sys-color-primary);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--md-sys-space-100);
+  min-block-size: 40px; padding-inline: 24px; border: 0; border-radius: var(--md-sys-shape-corner-full);
+  background: var(--_container); color: var(--_label); text-decoration: none; white-space: nowrap;
+  font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size)/var(--md-sys-typescale-label-large-line-height) var(--md-sys-typescale-label-large-font);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+.md-button:has(> svg:first-child) { padding-inline-start: 16px; }
+.md-button svg { inline-size: 18px; block-size: 18px; flex: none; }
+.md-button--filled   { --_container: var(--md-sys-color-primary); --_label: var(--md-sys-color-on-primary); }
+.md-button--tonal    { --_container: var(--md-sys-color-secondary-container); --_label: var(--md-sys-color-on-secondary-container); }
+.md-button--elevated { --_container: var(--md-sys-color-surface-container-low); --_label: var(--md-sys-color-primary); box-shadow: var(--md-sys-elevation-level1); }
+.md-button--outlined { box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); }
+.md-button--text     { padding-inline: 12px; }
+.md-button:where(:disabled, [aria-disabled="true"]) { color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); box-shadow: none; }
+.md-button--filled:where(:disabled, [aria-disabled="true"]), .md-button--tonal:where(:disabled, [aria-disabled="true"]), .md-button--elevated:where(:disabled, [aria-disabled="true"]) { background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+.md-button--outlined:where(:disabled, [aria-disabled="true"]) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent); }
+
+/* ---------- Cards, chips, divider, list ---------- */
+
+.md-divider { block-size: 1px; margin: 0; border: 0; background: var(--md-sys-color-outline-variant); }
+.md-list { margin: 0; padding: 8px 0; list-style: none; }
+.md-list-item { display: flex; align-items: center; gap: var(--md-sys-space-200); min-block-size: 56px; padding: 8px 16px; color: var(--md-sys-color-on-surface); text-decoration: none; }
+.md-list-item__text { display: flex; flex-direction: column; flex: 1; min-inline-size: 0; }
+.md-list-item__headline { font: var(--md-sys-typescale-body-large-weight) var(--md-sys-typescale-body-large-size)/var(--md-sys-typescale-body-large-line-height) var(--md-sys-typescale-body-large-font); }
+.md-list-item__supporting { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size)/var(--md-sys-typescale-body-medium-line-height) var(--md-sys-typescale-body-medium-font); }
+.md-list-item__trailing { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size)/var(--md-sys-typescale-label-small-line-height) var(--md-sys-typescale-label-small-font); }
+
+/* ---------- Text field (outlined, floating label). Markup:
+   <label class="md-field"><input class="md-field__input" placeholder=" " ...><span class="md-field__label">Label</span><span class="md-field__support">Hint</span></label>
+   Set --md-field-bg if the field sits on a surface other than --md-sys-color-surface (it paints the label notch). ---------- */
+
+/* ---------- Switch. Markup: <label class="md-switch"><input type="checkbox" role="switch"><span class="md-switch__track"><span class="md-switch__handle"></span></span><span>Label</span></label> ---------- */
+
+/* ---------- App bars and navigation ---------- */
+
+/* ---------- Snackbar and dialog ---------- */
+
+/* ---------- Progress ---------- */
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.md-list-item::after { inset-block: 0; }
