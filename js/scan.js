@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { poseFromCorners, threeMatrix } from './pose.js';
 
-const APP_VERSION = 'scan-2';
+const APP_VERSION = 'scan-3';
 const FOCAL_FACTOR = 0.9;   // guessed focal length = 0.9 x the longer video side (about a 58 degree field of view)
 const LOST_MS = 700;        // hide the dish this long after the QR was last seen
 const MODEL_WIDTH = 1.3;    // dish width in QR-code sides
@@ -229,6 +229,7 @@ function cameraErrorText(e) {
   switch (e && e.name) {
     case 'NotAllowedError': case 'SecurityError': return 'Camera permission was denied. Allow camera access for this site in your browser settings, or go back to the 3D view.';
     case 'NotFoundError': case 'OverconstrainedError': return 'No camera was found on this device.';
+    case 'TimeoutError': return 'The camera is taking too long to start. Check that no other app is using it, then try again.';
     case 'NotReadableError': case 'AbortError': return 'The camera is in use by another app. Close it and try again.';
     default: return 'The camera could not be started (' + ((e && e.name) || 'unknown error') + ').';
   }
@@ -268,14 +269,16 @@ async function begin() {
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('no getUserMedia'), { name: 'NotSupported' });
     wantCamera = true;
-    await openCamera();
+    startMessage('Starting the camera\u2026 If your browser asks, choose Allow.');
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error('camera start timed out'), { name: 'TimeoutError' })), 12000));
+    await Promise.race([openCamera(), timeout]);
   } catch (e) {
-    wantCamera = false; btn.disabled = false;
+    wantCamera = false; btn.disabled = false; closeCamera();
     startMessage(e.name === 'NotSupported' ? 'This browser cannot open the camera from a web page. Try Chrome or Safari, or go back to the 3D view.' : cameraErrorText(e));
     dbg('camera error', e.name + ': ' + e.message);
     return;
   }
-  $('start').hidden = true;
+  $('start').hidden = true; $('start-msg').hidden = true;
   say('Point the camera at the QR code on your table.');
   updateCamera();
   addEventListener('resize', updateCamera);

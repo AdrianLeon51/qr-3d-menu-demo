@@ -50,7 +50,7 @@ const maxErr = (a, b) => Math.max(...a.map((p, i) => Math.hypot(p[0] - b[i][0], 
   const { browser, page } = await session(null, '?dish=burger', { permission: false });
   await page.waitForSelector('#start-btn:not([disabled])');
   await page.click('#start-btn');
-  await page.waitForSelector('#start-msg:not([hidden])', { timeout: 10000 });
+  await page.waitForFunction(() => { const m = document.getElementById('start-msg'); return !m.hidden && !/^Starting/.test(m.textContent); }, null, { timeout: 15000 });
   const msg = await page.textContent('#start-msg');
   check('no camera permission: friendly message, page stays usable', /camera|permission|found/i.test(msg), msg);
   check('start button re-enabled after failure', !(await page.locator('#start-btn').isDisabled()));
@@ -96,10 +96,11 @@ function shot(detector) { return process.env.SHOTS ? `reports/scan-${detector ? 
 {
   const { browser, page } = await session('empty', '?dish=avocado');
   await page.click('#start-btn');
-  await page.waitForSelector('#status:not([hidden])');
+  try { await page.waitForSelector('#status:not([hidden])', { timeout: 20000 }); }
+  catch (e) { console.log('  empty feed never reached the status line:', JSON.stringify(await page.evaluate(() => ({ msg: document.getElementById('start-msg').textContent, startHidden: document.getElementById('start').hidden, hasStream: !!document.getElementById('cam').srcObject, ready: document.getElementById('cam').readyState })))); }
   await page.waitForTimeout(3000);
-  const s = await state(page);
-  check('no QR in view: no dish drawn, instruction shown', !s.hasPose && !s.visible && (await page.textContent('#status')).includes('Point the camera'), (await page.textContent('#status')));
+  const s = (await state(page)) || {};
+  check('no QR in view: no dish drawn, instruction shown', !!s && !s.hasPose && !s.visible && (await page.textContent('#status')).includes('Point the camera'), (await page.textContent('#status')));
   await browser.close();
 }
 
