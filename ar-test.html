@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR test | QR 3D Menu Demo</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; max-width: 640px; color: #1b1b18; background: #faf7f0; }
+  a.btn, button { display: block; margin: .6rem 0; padding: .9rem 1rem; min-height: 48px; border: 2px solid #1f3d2b; border-radius: 12px; background: #fff; color: #1f3d2b; font: 600 1rem system-ui, sans-serif; text-decoration: none; text-align: left; }
+  pre { background: #111; color: #9f9; padding: .75rem; border-radius: 8px; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  h2 { margin-top: 1.5rem; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<h1>AR test (Android)</h1>
+<p>These tests do not use model-viewer. They show whether this phone can start AR at all.</p>
+
+<h2>A. Scene Viewer, plain links (no JavaScript)</h2>
+<p>Tap each. Scene Viewer should open with the model.</p>
+<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://modelviewer.dev/shared-assets/models/Astronaut.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A1. Google's own Astronaut model</a>
+<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/pizza.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A2. Our pizza model</a>
+<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/avocado.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A3. Our avocado model</a>
+
+<h2>B. WebXR session</h2>
+<p>Each button asks Chrome for an AR session, then ends it. The result is printed below.</p>
+<button id="b1">B1. immersive-ar, no options</button>
+<button id="b2">B2. immersive-ar, optional hit-test</button>
+<button id="b3">B3. immersive-ar, required hit-test</button>
+<pre id="log"></pre>
+
+<h2>C. Google's official model-viewer demo</h2>
+<a class="btn" href="https://modelviewer.dev/examples/augmentedreality/">C1. Open modelviewer.dev AR example, then tap its AR icon</a>
+
+<script>
+  var log = document.getElementById('log');
+  function say(t) { log.textContent += t + '\n'; }
+  say('UA: ' + navigator.userAgent);
+  say('navigator.xr: ' + (navigator.xr ? 'yes' : 'no'));
+  if (navigator.xr) navigator.xr.isSessionSupported('immersive-ar').then(function (ok) { say('isSessionSupported(immersive-ar): ' + ok); });
+  function tryXR(id, init, label) {
+    document.getElementById(id).addEventListener('click', function () {
+      say(label + ': requesting...');
+      navigator.xr.requestSession('immersive-ar', init).then(function (s) {
+        say(label + ': OK, session started (features: ' + (s.enabledFeatures ? Array.from(s.enabledFeatures).join(',') : 'n/a') + ')');
+        setTimeout(function () { s.end(); }, 1500);
+      }, function (e) { say(label + ': FAILED ' + e.name + ': ' + e.message); });
+    });
+  }
+  tryXR('b1', {}, 'B1');
+  tryXR('b2', { optionalFeatures: ['hit-test'] }, 'B2');
+  tryXR('b3', { requiredFeatures: ['hit-test'] }, 'B3');
+</script>
+</body>
+</html>
