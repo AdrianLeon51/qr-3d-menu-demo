@@ -23,7 +23,8 @@ Printable QR cards: https://adrianleon51.github.io/qr-3d-menu-demo/print.html
 | `models/`, `posters/` | 3D models and preview images |
 | `vendor/` | Pinned `model-viewer` and its licence |
 | `qr/`, `print.html` | Generated QR codes (SVG and PNG) and the printable sheet |
-| `tools/` | Dev scripts (Node 20+): QR generator, poster renderer, page tests, local server |
+| `scan.html`, `js/scan.js`, `js/pose.js`, `css/scan.css` | Experimental camera view (QR-anchored dish) |
+| `tools/` | Dev scripts (Node 20+): QR generator, poster renderer, page tests, camera-view tests, local server |
 | `CREDITS.md` | Model sources and licences |
 
 ## Run locally
@@ -81,6 +82,24 @@ This writes `qr/<dish>-table-<n>.svg|png` and `print.html`, then decodes every f
 ### Debug AR on a phone
 
 Add `&debug=1` to any URL to show a log panel under the viewer (browser AR support, `ar-status` events, viewer warnings). Add `&ar=webxr`, `&ar=scene-viewer` or `&ar=quick-look` to force a single AR mode and see which one works on that device.
+
+## Camera view (experimental)
+
+For phones where the AR button cannot work (no ARCore, no AR Quick Look), `scan.html` offers a fallback that needs no AR support. It opens the camera inside the page, finds the QR code on the table, and draws the dish on top of it with three.js.
+
+- Open it from the "Camera view (experimental)" link in the footer, or directly: `scan.html?dish=pizza&table=2`. `index.html#scan` forwards there too.
+- Tap **Start camera** and point it at a table QR code. The dish stands on the QR and follows it. If the QR is a table QR from this project, it also switches to that QR's dish and table.
+- How it works: `BarcodeDetector` (Chrome on Android) or the self-hosted jsQR fallback finds the four QR corners, `js/pose.js` turns them into a camera pose (planar homography), and `js/scan.js` draws the model with that pose. Everything runs on the phone. The camera image is not recorded or uploaded.
+- Add `&debug=1` for a log panel (detector used, fps, corners, pose). `&detector=jsqr` forces the jsQR fallback.
+
+**Limits (this is marker-based AR, not surface tracking):**
+- The dish only exists while the QR is in view. There is no floor or table tracking, and moving the phone away from the QR makes the dish disappear after about 0.7 s.
+- The camera's field of view is guessed (focal length = 0.9 x the longer image side). In tests, a wrong guess of 20 to 25 percent gives about 6 degrees of tilt error and about 18 percent error in distance. Scale on screen is correct relative to the QR (the dish is about 1.3 QR widths wide); it is not real-world size.
+- 1 px of corner noise gives up to about 3 degrees of tilt jitter. The page smooths this, but expect a slight wobble, more with a small or blurry QR.
+- Needs camera permission and HTTPS. Some in-app browsers (Instagram, Facebook, some QR scanner apps) block the camera, so open the link in Chrome or Safari.
+- The jsQR fallback is slower (about 8 detections per second, on a downscaled image) and less reliable than `BarcodeDetector` on small codes.
+- No occlusion or light estimation: the dish always looks "pasted on".
+- Not verified by me on a real phone. Verified: the pose math (`npm run test:pose`) and a headless Chromium run with a fake camera feed of a tilted QR (`npm run fakecam` then `npm run test:scan`), including the rendered footprint matching the detected QR corners.
 
 ## Known limits
 
