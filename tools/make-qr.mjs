@@ -40,33 +40,47 @@ for (const { url, name } of items) {
 }
 console.log(`${items.length - bad}/${items.length} QR codes (PNG and SVG) decode to the expected URL`);
 
-// Printable sheet: one card per QR, 6 cards per A4 page.
+// Printable sheet: one card per QR, 6 cards per A4 page. Uses the project's tokens (always the light theme, so it prints as ink on paper).
 const cards = items.map(({ d, t, url, name }) => `
   <figure class="card">
     <img src="qr/${name}.svg" alt="QR code for ${esc(d.name)} at table ${t}" width="220" height="220">
-    <figcaption><strong>Table ${t}</strong><span>${esc(d.name)}</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table ${t}</span>
+      <span class="card__dish md-typescale-title-large">${esc(d.name)}</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>`).join('\n');
 await writeFile(new URL('print.html', root), `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print QR codes | QR 3D Menu Demo</title>
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/components.css?v=5">
+<link rel="stylesheet" href="css/brand.css?v=5">
 <style>
-  body { font: 16px/1.4 system-ui, sans-serif; margin: 1rem; color: #111; }
-  h1 { font-size: 1.25rem; } .note { color: #444; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-  .card { margin: 0; padding: 1rem; border: 2px solid #1f3d2b; border-radius: 12px; text-align: center; break-inside: avoid; }
-  .card img { width: 100%; max-width: 220px; height: auto; }
-  figcaption { display: grid; gap: .15rem; } figcaption strong { font-size: 1.6rem; } small { color: #444; }
-  @media print { .note, h1 { display: none; } body { margin: 0; } .grid { grid-template-columns: repeat(2, 1fr); } }
+  .sheet { max-inline-size: 1100px; margin-inline: auto; padding: var(--md-sys-space-300) var(--md-sys-layout-margin); }
+  .sheet h1 { margin: 0 0 var(--md-sys-space-100); }
+  .note { margin: 0 0 var(--md-sys-space-300); max-inline-size: 60ch; color: var(--md-sys-color-on-surface-variant); overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--md-sys-space-200); }
+  .card { margin: 0; padding: var(--md-sys-space-300) var(--md-sys-space-200); border: 1px solid var(--md-sys-color-outline-variant); text-align: center; break-inside: avoid; background: #fff; color: #000; }
+  .card img { display: block; inline-size: 100%; max-inline-size: 220px; block-size: auto; margin-inline: auto; }
+  .card figcaption { display: grid; gap: var(--md-sys-space-050); margin-block-start: var(--md-sys-space-150); }
+  .card__dish { color: #000; }
+  .card__hint { color: #444; letter-spacing: 0.04em; }
+  @media print { .no-print { display: none; } .sheet { padding: 0; } .grid { grid-template-columns: repeat(2, 1fr); gap: var(--md-sys-space-150); } .card { padding: var(--md-sys-space-150); } .card img { max-inline-size: 180px; } body { background: #fff; } }
 </style>
 </head>
 <body>
-<h1>QR codes for tables 1 to ${TABLES}</h1>
-<p class="note">Print this page (Ctrl/Cmd+P). Each card opens the dish for its table. Generated for ${esc(BASE)}</p>
-<main class="grid">
+<main class="sheet">
+  <div class="no-print">
+    <h1 class="md-typescale-headline-large">QR codes for tables 1 to ${TABLES}</h1>
+    <p class="note md-typescale-body-medium">Print this page (Ctrl/Cmd+P). Each card opens the dish for its table. Generated for ${esc(BASE)}</p>
+  </div>
+  <div class="grid">
 ${cards}
+  </div>
 </main>
 </body>
 </html>

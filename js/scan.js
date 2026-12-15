@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { poseFromCorners, threeMatrix } from './pose.js';
 
-const APP_VERSION = 'scan-4';
+const APP_VERSION = 'scan-5';
 const FOCAL_FACTOR = 0.9;   // guessed focal length = 0.9 x the longer video side (about a 58 degree field of view)
 const LOST_MS = 700;        // hide the dish this long after the QR was last seen
 const MODEL_WIDTH = 1.3;    // dish width in QR-code sides

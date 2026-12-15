@@ -4,32 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR test | QR 3D Menu Demo</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/components.css?v=5">
+<link rel="stylesheet" href="css/brand.css?v=5">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; max-width: 640px; color: #1b1b18; background: #faf7f0; }
-  a.btn, button { display: block; margin: .6rem 0; padding: .9rem 1rem; min-height: 48px; border: 2px solid #1f3d2b; border-radius: 12px; background: #fff; color: #1f3d2b; font: 600 1rem system-ui, sans-serif; text-decoration: none; text-align: left; }
-  pre { background: #111; color: #9f9; padding: .75rem; border-radius: 8px; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
-  h2 { margin-top: 1.5rem; font-size: 1.1rem; }
+  body { padding: var(--md-sys-layout-margin); max-inline-size: 640px; margin-inline: auto; }
+  a.btn, button.btn { display: flex; justify-content: flex-start; margin: var(--md-sys-space-100) 0; inline-size: 100%; min-block-size: 48px; padding-block: var(--md-sys-space-100); white-space: normal; text-align: start; }
+  pre { margin: var(--md-sys-space-150) 0; padding: var(--md-sys-space-150); border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); white-space: pre-wrap; word-break: break-all; font: 12px/1.4 monospace; }
+  h1, h2 { margin: var(--md-sys-space-300) 0 var(--md-sys-space-100); }
+  p { color: var(--md-sys-color-on-surface-variant); margin: 0 0 var(--md-sys-space-100); }
 </style>
 </head>
 <body>
-<h1>AR test (Android)</h1>
+<h1 class="md-typescale-headline-medium">AR test (Android)</h1>
 <p>These tests do not use model-viewer. They show whether this phone can start AR at all.</p>
 
-<h2>A. Scene Viewer, plain links (no JavaScript)</h2>
+<h2 class="md-typescale-title-large">A. Scene Viewer, plain links (no JavaScript)</h2>
 <p>Tap each. Scene Viewer should open with the model.</p>
-<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://modelviewer.dev/shared-assets/models/Astronaut.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A1. Google's own Astronaut model</a>
-<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/pizza.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A2. Our pizza model</a>
-<a class="btn" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/avocado.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A3. Our avocado model</a>
+<a class="btn md-button md-button--outlined" href="intent://arvr.google.com/scene-viewer/1.0?file=https://modelviewer.dev/shared-assets/models/Astronaut.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A1. Google's own Astronaut model</a>
+<a class="btn md-button md-button--outlined" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/pizza.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A2. Our pizza model</a>
+<a class="btn md-button md-button--outlined" href="intent://arvr.google.com/scene-viewer/1.0?file=https://adrianleon51.github.io/qr-3d-menu-demo/models/avocado.glb&amp;mode=ar_only#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https://developers.google.com/ar;end;">A3. Our avocado model</a>
 
-<h2>B. WebXR session</h2>
+<h2 class="md-typescale-title-large">B. WebXR session</h2>
 <p>Each button asks Chrome for an AR session, then ends it. The result is printed below.</p>
-<button id="b1">B1. immersive-ar, no options</button>
-<button id="b2">B2. immersive-ar, optional hit-test</button>
-<button id="b3">B3. immersive-ar, required hit-test</button>
+<button class="btn md-button md-button--outlined" id="b1">B1. immersive-ar, no options</button>
+<button class="btn md-button md-button--outlined" id="b2">B2. immersive-ar, optional hit-test</button>
+<button class="btn md-button md-button--outlined" id="b3">B3. immersive-ar, required hit-test</button>
 <pre id="log"></pre>
 
-<h2>C. Google's official model-viewer demo</h2>
-<a class="btn" href="https://modelviewer.dev/examples/augmentedreality/">C1. Open modelviewer.dev AR example, then tap its AR icon</a>
+<h2 class="md-typescale-title-large">C. Google's official model-viewer demo</h2>
+<a class="btn md-button md-button--outlined" href="https://modelviewer.dev/examples/augmentedreality/">C1. Open modelviewer.dev AR example, then tap its AR icon</a>
 
 <script>
   var log = document.getElementById('log');

@@ -1,113 +1,195 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print QR codes | QR 3D Menu Demo</title>
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/components.css?v=5">
+<link rel="stylesheet" href="css/brand.css?v=5">
 <style>
-  body { font: 16px/1.4 system-ui, sans-serif; margin: 1rem; color: #111; }
-  h1 { font-size: 1.25rem; } .note { color: #444; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-  .card { margin: 0; padding: 1rem; border: 2px solid #1f3d2b; border-radius: 12px; text-align: center; break-inside: avoid; }
-  .card img { width: 100%; max-width: 220px; height: auto; }
-  figcaption { display: grid; gap: .15rem; } figcaption strong { font-size: 1.6rem; } small { color: #444; }
-  @media print { .note, h1 { display: none; } body { margin: 0; } .grid { grid-template-columns: repeat(2, 1fr); } }
+  .sheet { max-inline-size: 1100px; margin-inline: auto; padding: var(--md-sys-space-300) var(--md-sys-layout-margin); }
+  .sheet h1 { margin: 0 0 var(--md-sys-space-100); }
+  .note { margin: 0 0 var(--md-sys-space-300); max-inline-size: 60ch; color: var(--md-sys-color-on-surface-variant); overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--md-sys-space-200); }
+  .card { margin: 0; padding: var(--md-sys-space-300) var(--md-sys-space-200); border: 1px solid var(--md-sys-color-outline-variant); text-align: center; break-inside: avoid; background: #fff; color: #000; }
+  .card img { display: block; inline-size: 100%; max-inline-size: 220px; block-size: auto; margin-inline: auto; }
+  .card figcaption { display: grid; gap: var(--md-sys-space-050); margin-block-start: var(--md-sys-space-150); }
+  .card__dish { color: #000; }
+  .card__hint { color: #444; letter-spacing: 0.04em; }
+  @media print { .no-print { display: none; } .sheet { padding: 0; } .grid { grid-template-columns: repeat(2, 1fr); gap: var(--md-sys-space-150); } .card { padding: var(--md-sys-space-150); } .card img { max-inline-size: 180px; } body { background: #fff; } }
 </style>
 </head>
 <body>
-<h1>QR codes for tables 1 to 6</h1>
-<p class="note">Print this page (Ctrl/Cmd+P). Each card opens the dish for its table. Generated for https://adrianleon51.github.io/qr-3d-menu-demo/</p>
-<main class="grid">
+<main class="sheet">
+  <div class="no-print">
+    <h1 class="md-typescale-headline-large">QR codes for tables 1 to 6</h1>
+    <p class="note md-typescale-body-medium">Print this page (Ctrl/Cmd+P). Each card opens the dish for its table. Generated for https://adrianleon51.github.io/qr-3d-menu-demo/</p>
+  </div>
+  <div class="grid">
 
   <figure class="card">
     <img src="qr/avocado-table-1.svg" alt="QR code for Fresh Avocado at table 1" width="220" height="220">
-    <figcaption><strong>Table 1</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 1</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/avocado-table-2.svg" alt="QR code for Fresh Avocado at table 2" width="220" height="220">
-    <figcaption><strong>Table 2</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 2</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/avocado-table-3.svg" alt="QR code for Fresh Avocado at table 3" width="220" height="220">
-    <figcaption><strong>Table 3</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 3</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/avocado-table-4.svg" alt="QR code for Fresh Avocado at table 4" width="220" height="220">
-    <figcaption><strong>Table 4</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 4</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/avocado-table-5.svg" alt="QR code for Fresh Avocado at table 5" width="220" height="220">
-    <figcaption><strong>Table 5</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 5</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/avocado-table-6.svg" alt="QR code for Fresh Avocado at table 6" width="220" height="220">
-    <figcaption><strong>Table 6</strong><span>Fresh Avocado</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 6</span>
+      <span class="card__dish md-typescale-title-large">Fresh Avocado</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-1.svg" alt="QR code for Pepperoni Pizza at table 1" width="220" height="220">
-    <figcaption><strong>Table 1</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 1</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-2.svg" alt="QR code for Pepperoni Pizza at table 2" width="220" height="220">
-    <figcaption><strong>Table 2</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 2</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-3.svg" alt="QR code for Pepperoni Pizza at table 3" width="220" height="220">
-    <figcaption><strong>Table 3</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 3</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-4.svg" alt="QR code for Pepperoni Pizza at table 4" width="220" height="220">
-    <figcaption><strong>Table 4</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 4</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-5.svg" alt="QR code for Pepperoni Pizza at table 5" width="220" height="220">
-    <figcaption><strong>Table 5</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 5</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/pizza-table-6.svg" alt="QR code for Pepperoni Pizza at table 6" width="220" height="220">
-    <figcaption><strong>Table 6</strong><span>Pepperoni Pizza</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 6</span>
+      <span class="card__dish md-typescale-title-large">Pepperoni Pizza</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-1.svg" alt="QR code for House Cheeseburger at table 1" width="220" height="220">
-    <figcaption><strong>Table 1</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 1</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-2.svg" alt="QR code for House Cheeseburger at table 2" width="220" height="220">
-    <figcaption><strong>Table 2</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 2</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-3.svg" alt="QR code for House Cheeseburger at table 3" width="220" height="220">
-    <figcaption><strong>Table 3</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 3</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-4.svg" alt="QR code for House Cheeseburger at table 4" width="220" height="220">
-    <figcaption><strong>Table 4</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 4</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-5.svg" alt="QR code for House Cheeseburger at table 5" width="220" height="220">
-    <figcaption><strong>Table 5</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 5</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
 
   <figure class="card">
     <img src="qr/burger-table-6.svg" alt="QR code for House Cheeseburger at table 6" width="220" height="220">
-    <figcaption><strong>Table 6</strong><span>House Cheeseburger</span><small>Scan with your phone camera</small></figcaption>
+    <figcaption>
+      <span class="card__table md-typescale-display-small">Table 6</span>
+      <span class="card__dish md-typescale-title-large">House Cheeseburger</span>
+      <span class="card__hint md-typescale-label-medium">Scan with your phone camera</span>
+    </figcaption>
   </figure>
+  </div>
 </main>
 </body>
 </html>
