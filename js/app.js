@@ -25,16 +25,24 @@
   }
 
   function buildNav(dishes, currentId, table) {
-    var nav = $('dish-nav');
+    var nav = $('dish-nav'), list = $('dish-list');
     if (dishes.length < 2) return;
     dishes.forEach(function (d) {
+      var li = document.createElement('li');
       var a = document.createElement('a');
       var q = new URLSearchParams({ dish: d.id });
       if (table) q.set('table', String(table));
+      a.className = 'md-list-item';
       a.href = '?' + q.toString();
-      a.textContent = d.name;
-      if (d.id === currentId) a.setAttribute('aria-current', 'true');
-      nav.appendChild(a);
+      var text = document.createElement('span'); text.className = 'md-list-item__text';
+      var headline = document.createElement('span'); headline.className = 'md-list-item__headline'; headline.textContent = d.name;
+      text.appendChild(headline); a.appendChild(text);
+      if (d.id === currentId) {
+        a.setAttribute('aria-current', 'true');
+        var now = document.createElement('span'); now.className = 'md-list-item__trailing'; now.textContent = 'Viewing';
+        a.appendChild(now);
+      }
+      li.appendChild(a); list.appendChild(li);
     });
     nav.hidden = false;
   }
@@ -69,6 +77,8 @@
     if (dish.usdz) mv.setAttribute('ios-src', dish.usdz);
     mv.setAttribute('alt', dish.alt);
     mv.setAttribute('poster', dish.poster);
+    // Same framing as the poster (tools/make-posters.mjs), a little wider than "auto" so the AR button never covers the dish.
+    mv.setAttribute('camera-orbit', '0deg 75deg 125%');
     mv.setAttribute('camera-controls', '');
     mv.setAttribute('touch-action', 'pan-y');
     mv.setAttribute('shadow-intensity', '1');
@@ -90,7 +100,7 @@
     var btn = document.createElement('button');
     btn.slot = 'ar-button';
     btn.type = 'button';
-    btn.className = 'ar-button';
+    btn.className = 'ar-button md-button md-button--filled';
     btn.textContent = 'View on your table';
     btn.setAttribute('aria-label', 'View on your table: ' + dish.name + ' in augmented reality');
     mv.appendChild(btn);
@@ -122,7 +132,7 @@
     if (params.has('debug')) debugViewer(mv);
   }
 
-  var APP_VERSION = 'app-4';
+  var APP_VERSION = 'app-5';
 
   // ?debug shows what the browser reports about AR, plus the viewer's AR events, warnings and errors.
   // It is created at page start so it also works when the viewer itself fails to load.

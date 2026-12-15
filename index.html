@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QR 3D Menu Demo</title>
   <meta name="description" content="See your dish in 3D and place it on your table in AR. No app needed.">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#1f3d2b">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fff8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/tokens.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=5">
+  <link rel="stylesheet" href="css/brand.css?v=5">
+  <link rel="stylesheet" href="css/app.css?v=5">
   <script>
     // index.html#scan opens the experimental camera view with the same dish and table.
     if (location.hash === '#scan') location.replace('scan.html' + location.search);
@@ -27,36 +31,47 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#viewer-wrap">Skip to the 3D viewer</a>
-  <header class="top">
-    <p class="brand">QR 3D Menu Demo</p>
-    <p class="table" id="table-label" hidden></p>
-  </header>
+  <a class="md-skip-link" href="#viewer-wrap">Skip to the 3D viewer</a>
+  <div class="md-page site">
+    <header class="site-header">
+      <p class="wordmark md-typescale-title-medium">QR 3D Menu</p>
+      <p class="table-label md-typescale-label-large" id="table-label" hidden></p>
+    </header>
+    <hr class="md-divider">
 
-  <main>
-    <h1 id="dish-name">Loading dish…</h1>
-    <p id="dish-desc" class="desc"></p>
+    <main class="page">
+      <section class="intro">
+        <h1 id="dish-name" class="md-typescale-headline-large">Loading dish…</h1>
+        <p id="dish-desc" class="md-typescale-body-large"></p>
+      </section>
 
-    <section id="viewer-wrap" class="viewer-wrap" aria-label="3D view of the dish">
-      <!-- Static poster: shown first, and stays if WebGL or JavaScript is unavailable -->
-      <img id="poster" class="poster" alt="" width="800" height="800" decoding="async" fetchpriority="high">
-      <p id="status" class="status" role="status" aria-live="polite">Loading 3D model…</p>
-    </section>
+      <div class="stage">
+        <section id="viewer-wrap" class="viewer-wrap" aria-label="3D view of the dish">
+          <!-- Static poster: shown first, and stays if WebGL or JavaScript is unavailable -->
+          <img id="poster" class="poster" alt="" width="800" height="800" decoding="async" fetchpriority="high">
+          <p id="status" class="status md-typescale-label-large" role="status" aria-live="polite">Loading 3D model…</p>
+        </section>
+        <p id="hint" class="note md-typescale-body-medium" hidden></p>
+        <p id="fallback" class="note md-typescale-body-medium" role="note" hidden></p>
+        <noscript><p class="note md-typescale-body-medium">This page needs JavaScript to show the 3D model. The picture above is a preview.</p></noscript>
+      </div>
 
-    <p id="hint" class="hint" hidden></p>
-    <p id="fallback" class="fallback" role="note" hidden></p>
-    <noscript><p class="fallback">This page needs JavaScript to show the 3D model. The picture above is a preview.</p></noscript>
+      <nav class="menu" aria-labelledby="menu-heading" id="dish-nav" hidden>
+        <h2 id="menu-heading" class="menu__heading md-typescale-label-medium">Menu</h2>
+        <ul class="md-list" id="dish-list"></ul>
+      </nav>
+    </main>
 
-    <nav class="dishes" aria-label="Other dishes" id="dish-nav" hidden></nav>
-  </main>
+    <footer class="site-footer">
+      <p class="md-typescale-body-small">Drag to rotate, pinch to zoom. No app, no tracking, no cookies.</p>
+      <div class="md-row">
+        <a id="scan-link" class="md-button md-button--text" href="scan.html">Camera view (experimental)</a>
+        <a class="md-button md-button--text" href="https://github.com/AdrianLeon51/qr-3d-menu-demo/blob/main/CREDITS.md" rel="noopener">Model credits</a>
+      </div>
+    </footer>
+  </div>
 
-  <footer>
-    <p>Drag to rotate, pinch to zoom. No app, no tracking, no cookies.</p>
-    <p><a id="scan-link" href="scan.html">Camera view (experimental)</a></p>
-    <p><a href="https://github.com/AdrianLeon51/qr-3d-menu-demo/blob/main/CREDITS.md" rel="noopener">Model credits</a></p>
-  </footer>
-
-  <script src="js/app.js?v=4" defer></script>
+  <script src="js/app.js?v=5" defer></script>
   <script>document.getElementById('scan-link').search = location.search;</script>
 </body>
 </html>
