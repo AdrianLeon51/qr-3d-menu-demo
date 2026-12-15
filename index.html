@@ -9,6 +9,18 @@
   <meta name="theme-color" content="#1f3d2b">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="dishes.json" as="fetch" crossorigin="anonymous">
+  <script>
+    // Start fetching the poster in parallel with the scripts (it is the first thing the diner sees).
+    // Poster files follow the posters/<dish id>.webp convention; the default dish is "avocado".
+    (function () {
+      var m = /[?&]dish=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.href = 'posters/' + (m ? m[1] : 'avocado') + '.webp';
+      l.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(l);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#viewer-wrap">Skip to the 3D viewer</a>
@@ -23,7 +35,7 @@
 
     <section id="viewer-wrap" class="viewer-wrap" aria-label="3D view of the dish">
       <!-- Static poster: shown first, and stays if WebGL or JavaScript is unavailable -->
-      <img id="poster" class="poster" alt="" width="800" height="800" decoding="async">
+      <img id="poster" class="poster" alt="" width="800" height="800" decoding="async" fetchpriority="high">
       <p id="status" class="status" role="status" aria-live="polite">Loading 3D model…</p>
     </section>
 

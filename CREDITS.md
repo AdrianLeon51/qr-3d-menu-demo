@@ -15,5 +15,5 @@ Models considered and rejected: Khronos "MandarinOrange" and "IridescentDishWith
 
 ## Software
 
-- [`<model-viewer>`](https://modelviewer.dev/) 4.4.0 by Google, Apache-2.0 (the package metadata says Apache-2.0 and the file header says BSD-3-Clause; the licence text is in `vendor/MODEL-VIEWER-LICENSE.txt`). Self-hosted as `vendor/model-viewer.min.js`, unmodified from the npm package `@google/model-viewer@4.4.0` (`dist/model-viewer.min.js`), SHA-256 `18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5`.
+- [`<model-viewer>`](https://modelviewer.dev/) 4.4.0 by Google, Apache-2.0 (the package metadata says Apache-2.0 and the file header says BSD-3-Clause; the licence text is in `vendor/MODEL-VIEWER-LICENSE.txt`). Self-hosted as `vendor/model-viewer.min.js`, taken from the npm package `@google/model-viewer@4.4.0` (`dist/model-viewer.min.js`, SHA-256 `18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5`). The only change is that the trailing `//# sourceMappingURL=` comment was removed, because the `.map` file is not shipped (modified file SHA-256 `47f2e0c4f82db8ca7350462a608a091ceb15147af7e014bbc41b7dd55482dc72`).
 - Dev-only tools, not shipped with the site: gltf-transform (MIT), qrcode (MIT), jsQR (Apache-2.0), Playwright (Apache-2.0), Lighthouse (Apache-2.0), sharp (Apache-2.0).

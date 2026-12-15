@@ -50,6 +50,17 @@
     });
   }
 
+  // Resolves once the poster has loaded AND had a chance to paint (two frames),
+  // so evaluating the 1 MB viewer script cannot delay the first meaningful paint.
+  function afterPoster(img) {
+    return new Promise(function (resolve) {
+      function paint() { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(resolve, 0); }); }); }
+      if (img.complete) return paint();
+      img.addEventListener('load', paint, { once: true });
+      img.addEventListener('error', paint, { once: true });
+    });
+  }
+
   function mountViewer(dish) {
     var status = $('status');
     var poster = $('poster');
@@ -78,7 +89,7 @@
     btn.type = 'button';
     btn.className = 'ar-button';
     btn.textContent = 'View on your table';
-    btn.setAttribute('aria-label', 'View ' + dish.name + ' on your table in augmented reality');
+    btn.setAttribute('aria-label', 'View on your table: ' + dish.name + ' in augmented reality');
     mv.appendChild(btn);
 
     mv.addEventListener('load', function () {
@@ -122,7 +133,8 @@
       return;
     }
 
-    loadViewerScript().then(function () {
+    // Let the poster paint first so the 1 MB viewer script does not compete with it for bandwidth.
+    afterPoster(poster).then(loadViewerScript).then(function () {
       mountViewer(dish);
     }).catch(function () {
       showFallback('The 3D viewer could not be loaded. Check your connection and try again.');

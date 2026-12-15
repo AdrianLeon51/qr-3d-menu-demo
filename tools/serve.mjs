@@ -1,5 +1,6 @@
 // Tiny static file server for local testing: node tools/serve.mjs [port]
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,8 +16,13 @@ export function start(port = 8080) {
       const file = normalize(join(root, p));
       if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
       await stat(file);
-      res.writeHead(200, { 'Access-Control-Allow-Origin': '*', 'Content-Type': types[extname(file)] || 'application/octet-stream' });
-      res.end(await readFile(file));
+      const type = types[extname(file)] || 'application/octet-stream';
+      let body = await readFile(file);
+      const headers = { 'Access-Control-Allow-Origin': '*', 'Content-Type': type };
+      // GitHub Pages gzips text assets, so do the same to keep local timings realistic.
+      if (/^(text|application\/json)|javascript|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) { body = gzipSync(body); headers['Content-Encoding'] = 'gzip'; }
+      res.writeHead(200, headers);
+      res.end(body);
     } catch { res.writeHead(404).end('Not found'); }
   });
   return new Promise(r => server.listen(port, '127.0.0.1', () => r(server)));
